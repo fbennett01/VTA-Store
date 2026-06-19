@@ -1,97 +1,41 @@
 "use client";
 
-import { useState, useRef, useCallback } from "react";
-
-type Product = {
-  id: string;
-  name: string;
-  blurb: string;
-  price: number;
-  image: string;
-  badge?: string;
-};
-
-const SIGNATURES: Product[] = [
-  {
-    id: "vta-hoodie",
-    name: "VTA Hoodie",
-    blurb: "The signature. Heavyweight black fleece, white VTA arrow on the chest.",
-    price: 55,
-    image: "/vta_hoodie.jpeg",
-    badge: "SIGNATURE",
-  },
-  {
-    id: "vta-tee",
-    name: "VTA Tee",
-    blurb: "The everyday black tee, carrying the VTA arrow. Wears in, never out.",
-    price: 30,
-    image: "/vta_tee.jpeg",
-    badge: "SIGNATURE",
-  },
-  {
-    id: "vta-cap",
-    name: "VTA Cap",
-    blurb: "Six-panel black baseball cap, VTA arrow embroidered up front.",
-    price: 28,
-    image: "/vta_cap.jpeg",
-    badge: "SIGNATURE",
-  },
-];
-
-const SHOP_ALL: Product[] = [
-  {
-    id: "stoke-tee",
-    name: "Share the Stoke Tee",
-    blurb: "Soft sand cotton. Three words that run this town.",
-    price: 30,
-    image: "/share_the_stoke_tee.jpeg",
-  },
-  {
-    id: "805-tee",
-    name: "The 805 Tee",
-    blurb: "Vintage white. Sunset, coastline, and the only code that matters.",
-    price: 30,
-    image: "/the_805_tee.jpeg",
-  },
-  {
-    id: "forward-crew",
-    name: "Keep Moving Forward Crew",
-    blurb: "Navy crewneck, civic-pride print. For the long game.",
-    price: 50,
-    image: "/keep_moving_forward_crew.jpeg",
-  },
-  {
-    id: "sunset-tote",
-    name: "Lined Sunset Tote",
-    blurb: "Heavy natural canvas. Farmers-market ready, planet-friendly.",
-    price: 24,
-    image: "/lined_sunset_tote.jpeg",
-  },
-  {
-    id: "vta-beanie",
-    name: "VTA Beanie",
-    blurb: "Black cuffed knit, embroidered VTA arrow. Foggy-morning standard.",
-    price: 26,
-    image: "/vta_beanie.jpeg",
-  },
-  {
-    id: "vta-stickers",
-    name: "VTA Sticker Pack",
-    blurb: "Five die-cut weatherproof stickers. Slap ’em on everything.",
-    price: 12,
-    image: "/vta_sticker_pack.jpeg",
-  },
-];
+import { useState, useRef, useCallback, useEffect } from "react";
+import {
+  type Product,
+  STATIC_CATALOG,
+  getCatalog,
+  shopifyEnabled,
+  createShopifyCheckout,
+} from "@/lib/storefront";
 
 type CartLine = { product: Product; qty: number };
 
 export default function Home() {
+  const [signatures, setSignatures] = useState<Product[]>(STATIC_CATALOG.signatures);
+  const [shopAll, setShopAll] = useState<Product[]>(STATIC_CATALOG.shopAll);
   const [cart, setCart] = useState<CartLine[]>([]);
   const [cartOpen, setCartOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const [addedId, setAddedId] = useState<string | null>(null);
+  const [checkingOut, setCheckingOut] = useState(false);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const addedTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // When Shopify is configured, swap the static catalog for live products.
+  // Falls back silently to the static catalog on any error.
+  useEffect(() => {
+    if (!shopifyEnabled) return;
+    let active = true;
+    getCatalog().then((c) => {
+      if (!active) return;
+      setSignatures(c.signatures);
+      setShopAll(c.shopAll);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const showToast = useCallback((msg: string) => {
     setToast(msg);
@@ -125,6 +69,30 @@ export default function Home() {
         .filter((l) => l.qty > 0)
     );
   };
+
+  const handleCheckout = useCallback(async () => {
+    if (cart.length === 0) return;
+    const lines = cart
+      .filter((l) => l.product.variantId)
+      .map((l) => ({ variantId: l.product.variantId as string, quantity: l.qty }));
+    // No Shopify configured (or static products with no variant) → placeholder.
+    if (!shopifyEnabled || lines.length === 0) {
+      showToast("Checkout coming soon ✓");
+      return;
+    }
+    try {
+      setCheckingOut(true);
+      const url = await createShopifyCheckout(lines);
+      if (url) {
+        window.location.href = url;
+        return;
+      }
+      showToast("Couldn’t start checkout — try again");
+    } catch {
+      showToast("Couldn’t start checkout — try again");
+    }
+    setCheckingOut(false);
+  }, [cart, showToast]);
 
   const count = cart.reduce((a, l) => a + l.qty, 0);
   const subtotal = cart.reduce((a, l) => a + l.product.price * l.qty, 0);
@@ -218,7 +186,7 @@ export default function Home() {
           simple, clean, unmistakably Ventura.
         </p>
         <div className="grid sig">
-          {SIGNATURES.map((p) => (
+          {signatures.map((p) => (
             <ProductCard key={p.id} p={p} />
           ))}
         </div>
@@ -232,7 +200,7 @@ export default function Home() {
           initiatives.
         </p>
         <div className="grid">
-          {SHOP_ALL.map((p) => (
+          {shopAll.map((p) => (
             <ProductCard key={p.id} p={p} />
           ))}
         </div>
@@ -405,10 +373,10 @@ export default function Home() {
           </div>
           <button
             className="checkout"
-            disabled={cart.length === 0}
-            onClick={() => showToast("Checkout coming soon ✓")}
+            disabled={cart.length === 0 || checkingOut}
+            onClick={handleCheckout}
           >
-            Checkout
+            {checkingOut ? "Starting…" : "Checkout"}
           </button>
           <p className="cart-note">
             Free U.S. shipping over $75 &middot; Every order moves Ventura
