@@ -1,26 +1,82 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-ink-900: #0D1B2A;
+  --color-ink-800: #122738;
+  --color-ink-700: #1B3346;
+  --color-tide-600: #0E6E68;
+  --color-tide-400: #2E9D93;
+  --color-sun-500: #E7A33C;
+  --color-sun-400: #F2BC63;
+  --color-sunset: #DC5B3E;
+  --color-sand-100: #F1E7D2;
+  --color-sand-200: #E6D8BB;
+  --color-paper: #F8F3E8;
+
+  --font-sans: var(--font-inter), sans-serif;
+  --font-display: var(--font-caslon), serif;
+  --font-mono: var(--font-jetbrains), monospace;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Custom Scrollbar Styles using standard scrollbar-color and scrollbar-width */
+html {
+  --scrollbar-thumb: #E6D8BB;
+  --scrollbar-track: #FAF9F6;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  scrollbar-width: auto;
+  background-color: #FAF9F6;
+  color: #0D1B2A;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Scrollbar styles for scrollable elements */
+.custom-scrollbar {
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  scrollbar-width: thin;
+}
+
+/* Legacy fallback for WebKit/Blink browsers */
+@supports not (scrollbar-color: auto) {
+  html::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+  html::-webkit-scrollbar-thumb {
+    background: #E6D8BB;
+    border-radius: 6px;
+    border: 3px solid #FAF9F6;
+  }
+  html::-webkit-scrollbar-track {
+    background: #FAF9F6;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #E6D8BB;
+    border-radius: 4px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: #FAF9F6;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Focus outlines */
+:focus-visible {
+  outline: 2px solid #E7A33C;
+  outline-offset: 2px;
+}
+
+/* prefers-reduced-motion gates */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-delay: -1ms !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    background-attachment: initial !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+  }
 }
