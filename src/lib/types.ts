@@ -2,6 +2,7 @@ export type Colorway = {
   name: string;
   garment: string;
   ink: string;
+  image?: string;
 };
 
 export type ArtKey =

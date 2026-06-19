@@ -10,8 +10,7 @@ import { Marquee } from "@/components/Marquee";
 import { Hero } from "@/components/Hero";
 import { DropGrid } from "@/components/DropGrid";
 import { Giveback } from "@/components/Giveback";
-import { MarkSystem } from "@/components/MarkSystem";
-import { Newsletter } from "@/components/Newsletter";
+import { SplitSection } from "@/components/SplitSection";
 import { Footer } from "@/components/Footer";
 import { QuickView } from "@/components/QuickView";
 import { CartDrawer } from "@/components/CartDrawer";
@@ -37,14 +36,14 @@ function StorefrontContent() {
   };
 
   const handleShopClick = () => {
-    const element = document.getElementById("the-drop");
+    const element = document.getElementById("shop");
     if (element) {
       element.scrollIntoView({ behavior: "smooth" });
     }
   };
 
   const handleGivebackClick = () => {
-    const element = document.getElementById("giveback");
+    const element = document.getElementById("mission");
     if (element) {
       element.scrollIntoView({ behavior: "smooth" });
     }
@@ -74,11 +73,8 @@ function StorefrontContent() {
         {/* Sand giveback panel */}
         <Giveback />
 
-        {/* 8 SVG marks presentation */}
-        <MarkSystem />
-
-        {/* Email newsletter signup */}
-        <Newsletter />
+        {/* Split Section with Sunset Tote */}
+        <SplitSection onOpenCart={() => setCartOpen(true)} />
       </main>
 
       {/* Footer */}
@@ -121,3 +117,4 @@ export default function Home() {
     </ToastProvider>
   );
 }
+

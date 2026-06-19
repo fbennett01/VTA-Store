@@ -1,29 +1,23 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Libre_Caslon_Text } from "next/font/google";
+import { Sofia_Sans_Extra_Condensed, Roboto_Condensed } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
+const sofiaSans = Sofia_Sans_Extra_Condensed({
+  variable: "--font-display",
   subsets: ["latin"],
+  weight: ["400", "600", "700", "800", "900"],
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains",
+const robotoCondensed = Roboto_Condensed({
+  variable: "--font-sans",
   subsets: ["latin"],
-  display: "swap",
-});
-
-const libreCaslonText = Libre_Caslon_Text({
-  variable: "--font-caslon",
-  subsets: ["latin"],
-  weight: ["400"],
-  style: ["normal", "italic"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Ventura Forward · Supply",
+  title: "Ventura Forward Goods",
   description: "Wearable local pride that funds the org. Premium local-pride merch drop for Ventura, CA.",
 };
 
@@ -35,9 +29,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${jetbrainsMono.variable} ${libreCaslonText.variable} h-full antialiased`}
+      className={`${sofiaSans.variable} ${robotoCondensed.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#FAF9F6] text-ink-900 font-sans">
+      <body className="min-h-full flex flex-col font-sans">
         {children}
       </body>
     </html>

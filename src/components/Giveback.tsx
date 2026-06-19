@@ -4,71 +4,41 @@ import React from "react";
 
 export const Giveback: React.FC = () => {
   return (
-    <section id="giveback" className="bg-sand-100 text-ink-900 py-20 lg:py-28 select-none border-y border-zinc-200/60">
+    <section id="mission" className="bg-navy text-white text-center py-20 lg:py-28 select-none border-y border-line">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        
-        {/* Core Layout Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:items-center">
-          
-          {/* Left Text Column */}
-          <div className="lg:col-span-7">
-            <span className="font-mono text-xs uppercase tracking-widest text-tide-600 font-bold mb-3 block">
-              Civic Impact
-            </span>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-6 leading-tight">
-              Wearable local pride <br />
-              that funds the community.
-            </h2>
-            <p className="font-sans text-base sm:text-lg text-ink-900/80 leading-relaxed max-w-xl">
-              A portion of every order goes back into Ventura County — beach cleanups, 
-              community events, and spotlights for small businesses finding their footing.
-            </p>
-          </div>
-
-          {/* Right Stat Cards Column */}
-          <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-3 gap-6">
-            
-            {/* Stat 1 */}
-            <div className="bg-white/80 border border-sand-200 p-6 rounded flex flex-col justify-between h-36 shadow-xs">
-              <span className="font-mono text-xs uppercase tracking-wider text-ink-900/50">
-                Founded
-              </span>
-              <span className="font-display text-3xl sm:text-4xl font-bold">
-                2014
-              </span>
-            </div>
-
-            {/* Stat 2 */}
-            <div className="bg-white/80 border border-sand-200 p-6 rounded flex flex-col justify-between h-36 shadow-xs">
-              <span className="font-mono text-xs uppercase tracking-wider text-ink-900/50">
-                County
-              </span>
-              <span className="font-display text-2xl sm:text-3xl font-bold leading-tight">
-                100% <br />
-                <span className="text-xs font-mono uppercase tracking-wider text-ink-900/70 font-semibold block mt-1">
-                  Local Print
-                </span>
-              </span>
-            </div>
-
-            {/* Stat 3 */}
-            <div className="bg-white/80 border border-sand-200 p-6 rounded flex flex-col justify-between h-36 shadow-xs">
-              <span className="font-mono text-xs uppercase tracking-wider text-ink-900/50">
-                Impact
-              </span>
-              <span className="font-display text-2xl sm:text-3xl font-bold leading-tight">
-                ↑ Proceeds <br />
-                <span className="text-xs font-mono uppercase tracking-wider text-ink-900/70 font-semibold block mt-1">
-                  To local org
-                </span>
-              </span>
-            </div>
-
-          </div>
-
+        <div className="lbl text-xs font-semibold tracking-[0.22em] uppercase text-coral mb-2">
+          Our Mission
         </div>
+        <h2 className="font-display text-4xl sm:text-5xl lg:text-7xl font-extrabold uppercase leading-none max-w-4xl mx-auto mb-3.5 tracking-[0.005em]">
+          MOVING VENTURA <span className="text-coral">FORWARD</span>
+        </h2>
+        <p className="font-sans max-w-xl mx-auto mb-10 text-[17px] opacity-90 leading-relaxed">
+          Ventura Forward is more than a supply shop. We are a community development project investing in the transit, housing, and public space systems that connect our county.
+        </p>
+        <div className="flex flex-wrap justify-center gap-3">
+          {/* Transit Pillar */}
+          <div className="bg-white/5 border border-white/15 rounded-[13px] px-[22px] py-4 min-w-[140px] text-center">
+            <div className="text-2xl mb-1.5">🚌</div>
+            <h4 className="font-display text-2xl font-extrabold uppercase tracking-wide">Transit</h4>
+            <span className="font-sans text-xs opacity-70 block mt-0.5">Public transit networks</span>
+          </div>
 
+          {/* Housing Pillar */}
+          <div className="bg-white/5 border border-white/15 rounded-[13px] px-[22px] py-4 min-w-[140px] text-center">
+            <div className="text-2xl mb-1.5">🏡</div>
+            <h4 className="font-display text-2xl font-extrabold uppercase tracking-wide">Housing</h4>
+            <span className="font-sans text-xs opacity-70 block mt-0.5">Affordable local housing</span>
+          </div>
+
+          {/* Parks Pillar */}
+          <div className="bg-white/5 border border-white/15 rounded-[13px] px-[22px] py-4 min-w-[140px] text-center">
+            <div className="text-2xl mb-1.5">🌳</div>
+            <h4 className="font-display text-2xl font-extrabold uppercase tracking-wide">Parks</h4>
+            <span className="font-sans text-xs opacity-70 block mt-0.5">Open spaces & parks</span>
+          </div>
+        </div>
       </div>
     </section>
   );
 };
+

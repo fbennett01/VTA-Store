@@ -2,7 +2,6 @@
 
 import React from "react";
 import { useCart } from "@/lib/cart-context";
-import { MonogramMark } from "./mockups/marks";
 
 interface TopBarProps {
   onOpenCart: () => void;
@@ -20,61 +19,76 @@ export const TopBar: React.FC<TopBarProps> = ({ onOpenCart }) => {
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-zinc-200 bg-white/80 backdrop-blur-md">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-16 items-center justify-between">
-          {/* Logo / Left Brand */}
-          <a
-            href="#"
-            className="flex items-center gap-2 group focus:outline-none"
-            aria-label="Ventura Forward Supply Home"
-          >
-            <MonogramMark className="h-6 w-6 text-sun-500 group-hover:rotate-12 transition-transform duration-200" />
-            <span className="font-mono text-xs uppercase tracking-widest text-ink-900 font-bold">
-              Ventura Forward <span className="text-sun-500">·</span> Supply
-            </span>
-          </a>
+    <div className="w-full select-none">
+      {/* Announcement Bar */}
+      <div className="bg-coral text-white text-center text-[13px] font-semibold tracking-wider py-[9px] px-4 leading-normal">
+        FREE U.S. SHIPPING OVER $75 &nbsp;·&nbsp; <b>Every order moves Ventura forward.</b>
+      </div>
 
-          {/* Navigation links & Cart Button */}
-          <div className="flex items-center gap-6">
-            <nav className="hidden md:flex items-center gap-6 font-mono text-xs uppercase tracking-widest text-ink-900/75">
-              <a
-                href="#the-drop"
-                onClick={(e) => handleScrollTo(e, "the-drop")}
-                className="hover:text-sun-500 transition-colors focus-visible:outline-none"
-              >
-                The Drop
-              </a>
-              <a
-                href="#giveback"
-                onClick={(e) => handleScrollTo(e, "giveback")}
-                className="hover:text-sun-500 transition-colors focus-visible:outline-none"
-              >
-                Giveback
-              </a>
-              <a
-                href="#the-marks"
-                onClick={(e) => handleScrollTo(e, "the-marks")}
-                className="hover:text-sun-500 transition-colors focus-visible:outline-none"
-              >
-                The Marks
-              </a>
-            </nav>
-
-            {/* Cart Trigger */}
-            <button
-              onClick={onOpenCart}
-              className="flex items-center gap-2 bg-zinc-50 hover:bg-zinc-100 border border-zinc-200 hover:border-sun-500/50 px-3 py-1.5 rounded transition-all duration-200 text-xs font-mono uppercase tracking-widest text-ink-900 focus-visible:outline-none group"
-              aria-label={`Open shopping cart, contains ${count} items`}
+      {/* Sticky Header */}
+      <header className="sticky top-0 z-40 w-full border-b border-line bg-paper/93 backdrop-blur-md">
+        <div className="mx-auto max-w-[1240px] px-[6%]">
+          <div className="flex h-[66px] items-center justify-between">
+            {/* Logo / Left Brand */}
+            <a
+              href="#top"
+              onClick={(e) => handleScrollTo(e, "top")}
+              className="flex items-center group focus:outline-none"
+              aria-label="Ventura Forward Goods Home"
             >
-              <span>Cart</span>
-              <span className="bg-sun-500 text-ink-900 px-1.5 py-0.5 rounded-sm font-bold flex items-center justify-center min-w-[20px] transition-transform duration-200 group-hover:scale-110">
-                {count}
-              </span>
-            </button>
+              <img
+                src="/ventura_forward.png"
+                alt="Ventura Forward Logo"
+                className="h-6 object-contain"
+              />
+            </a>
+
+            {/* Navigation links & Cart Button */}
+            <div className="flex items-center gap-[30px]">
+              <nav className="hidden md:flex items-center gap-[30px] font-display text-[15px] uppercase tracking-wider text-navy font-semibold">
+                <a
+                  href="#signature"
+                  onClick={(e) => handleScrollTo(e, "signature")}
+                  className="hover:text-coral transition-colors focus-visible:outline-none"
+                >
+                  Signature
+                </a>
+                <a
+                  href="#shop"
+                  onClick={(e) => handleScrollTo(e, "shop")}
+                  className="hover:text-coral transition-colors focus-visible:outline-none"
+                >
+                  Shop
+                </a>
+                <a
+                  href="#mission"
+                  onClick={(e) => handleScrollTo(e, "mission")}
+                  className="hover:text-coral transition-colors focus-visible:outline-none"
+                >
+                  Our City
+                </a>
+                <a
+                  href="#about"
+                  onClick={(e) => handleScrollTo(e, "about")}
+                  className="hover:text-coral transition-colors focus-visible:outline-none"
+                >
+                  About
+                </a>
+              </nav>
+
+              {/* Cart Trigger Button styled like the reference .bag class */}
+              <button
+                onClick={onOpenCart}
+                className="flex items-center gap-2 bg-navy hover:bg-deep px-[17px] py-[9px] rounded-[40px] text-white text-[14px] font-bold uppercase tracking-wider transition-colors duration-200 cursor-pointer focus-visible:outline-none"
+                aria-label={`Open shopping cart, contains ${count} items`}
+              >
+                <span>Bag</span>
+                <span>({count})</span>
+              </button>
+            </div>
           </div>
         </div>
-      </div>
-    </header>
+      </header>
+    </div>
   );
 };

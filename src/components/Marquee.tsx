@@ -6,36 +6,33 @@ import { motion, useReducedMotion } from "framer-motion";
 export const Marquee: React.FC = () => {
   const shouldReduceMotion = useReducedMotion();
 
+  // The text content with styled separators
   const items = [
-    "Wear the town forward",
-    "Sharing the stoke",
-    "Est. Ventura 2014",
-    "Let's go",
-    "34.27°N 119.23°W",
-    "Printed locally",
-    "Drop 01",
+    "VENTURA FORWARD",
+    "SHARE THE STOKE",
+    "805",
+    "KEEP VENTURA MOVING FORWARD",
   ];
 
-  // The scrolling track content
   const trackContent = (
-    <div className="flex items-center gap-12 flex-shrink-0 pr-12">
+    <div className="flex items-center flex-shrink-0 pr-0">
       {items.map((item, idx) => (
-        <React.Fragment key={idx}>
+        <span key={idx} className="font-display font-extrabold text-[22px] uppercase tracking-wider text-white flex items-center">
           <span>{item}</span>
-          <span className="text-ink-900/40">»»»</span>
-        </React.Fragment>
+          <b className="text-coral mx-5 font-bold">✦</b>
+        </span>
       ))}
     </div>
   );
 
   return (
-    <div className="relative w-full overflow-hidden bg-sun-500 text-ink-900 py-2.5 select-none font-mono text-[11px] uppercase tracking-widest font-bold border-b border-sun-400/50 flex">
+    <div className="relative w-full overflow-hidden bg-navy py-[13px] select-none flex">
       {shouldReduceMotion ? (
-        <div className="flex w-full justify-around py-0.5 overflow-x-auto custom-scrollbar">
+        <div className="flex w-full justify-around overflow-x-auto custom-scrollbar">
           {items.map((item, idx) => (
-            <div key={idx} className="flex items-center gap-3 whitespace-nowrap">
+            <div key={idx} className="flex items-center whitespace-nowrap font-display font-extrabold text-[22px] uppercase tracking-wider text-white">
               <span>{item}</span>
-              {idx < items.length - 1 && <span className="text-ink-900/40">»»»</span>}
+              <b className="text-coral mx-5 font-bold">✦</b>
             </div>
           ))}
         </div>
@@ -45,11 +42,11 @@ export const Marquee: React.FC = () => {
           animate={{ x: ["0%", "-50%"] }}
           transition={{
             ease: "linear",
-            duration: 38,
+            duration: 28,
             repeat: Infinity,
           }}
         >
-          {/* Render twice for seamless loop */}
+          {/* Render four times to ensure full width seamless loop */}
           {trackContent}
           {trackContent}
           {trackContent}

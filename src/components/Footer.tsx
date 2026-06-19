@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { MonogramMark } from "./mockups/marks";
 
 export const Footer: React.FC = () => {
   const handleScrollTo = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
@@ -13,126 +12,75 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="bg-white border-t border-zinc-200 py-16 lg:py-20 select-none">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <footer className="bg-deep text-white relative overflow-hidden pt-[60px] select-none">
+      {/* Background Watermark */}
+      <img
+        className="fwm absolute left-1/2 bottom-[-5%] -translate-x-1/2 w-[128%] max-w-none opacity-[0.05] pointer-events-none z-1"
+        src="/fwm_13.png"
+        alt="watermark"
+      />
+
+      <div className="mx-auto max-w-[1240px] px-6 relative z-10">
         
         {/* Main Columns Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-16 mb-12">
-          
-          {/* Brand Info Column (Left 5 cols) */}
-          <div className="md:col-span-5 flex flex-col items-start gap-4">
-            <div className="flex items-center gap-2">
-              <MonogramMark className="h-7 w-7 text-sun-500" />
-              <span className="font-mono text-xs uppercase tracking-widest text-ink-900 font-bold">
-                Ventura Forward Supply
-              </span>
-            </div>
-            <p className="text-ink-900/60 text-xs leading-relaxed max-w-xs font-sans">
-              Wearable local pride that funds the organization. Designed for the 4th-gen Venturans and brand-new neighbors alike.
+        <div className="fcols grid grid-cols-1 md:grid-cols-[1.5fr_1fr_1.2fr] gap-[34px] pb-11">
+          {/* Brand Column */}
+          <div>
+            <img className="flogo h-7 mb-[15px]" src="/footer_logo.png" alt="Ventura Forward" />
+            <p className="font-sans text-sm opacity-82 leading-[1.7] max-w-sm">
+              Wearable local pride that funds the organization. Designed for the 4th-generation Venturans and brand-new neighbors alike.
             </p>
           </div>
 
-          {/* Links Column 1: Shop (2.5 cols) */}
-          <div className="md:col-span-2.5 flex flex-col gap-3">
-            <span className="font-mono text-[10.5px] uppercase tracking-widest text-tide-600 font-bold">
-              Shop
-            </span>
-            <ul className="flex flex-col gap-2 font-mono text-xs uppercase tracking-wider text-ink-900/60">
-              <li>
-                <a
-                  href="#the-drop"
-                  onClick={(e) => handleScrollTo(e, "the-drop")}
-                  className="hover:text-sun-500 transition-colors focus:outline-none"
-                >
-                  The Drop 01
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#giveback"
-                  onClick={(e) => handleScrollTo(e, "giveback")}
-                  className="hover:text-sun-500 transition-colors focus:outline-none"
-                >
-                  The Giveback
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#the-marks"
-                  onClick={(e) => handleScrollTo(e, "the-marks")}
-                  className="hover:text-sun-500 transition-colors focus:outline-none"
-                >
-                  The Marks
-                </a>
-              </li>
-            </ul>
+          {/* Shop Column */}
+          <div>
+            <h5 className="font-display text-[18px] font-extrabold uppercase tracking-wider mb-3 opacity-85">Shop</h5>
+            <a
+              href="#signature"
+              onClick={(e) => handleScrollTo(e, "signature")}
+              className="font-sans block text-sm opacity-86 mb-2 hover:opacity-100 hover:text-coral transition-all duration-200"
+            >
+              The Signatures
+            </a>
+            <a
+              href="#the-drop"
+              onClick={(e) => handleScrollTo(e, "the-drop")}
+              className="font-sans block text-sm opacity-86 mb-2 hover:opacity-100 hover:text-coral transition-all duration-200"
+            >
+              The Drop
+            </a>
+            <a
+              href="#mission"
+              onClick={(e) => handleScrollTo(e, "mission")}
+              className="font-sans block text-sm opacity-86 mb-2 hover:opacity-100 hover:text-coral transition-all duration-200"
+            >
+              Our Mission
+            </a>
           </div>
 
-          {/* Links Column 2: The Org */}
-          <div className="md:col-span-2.5 flex flex-col gap-3">
-            <span className="font-mono text-[10.5px] uppercase tracking-widest text-tide-600 font-bold">
-              The Org
-            </span>
-            <ul className="flex flex-col gap-2 font-mono text-xs uppercase tracking-wider text-ink-900/60">
-              <li>
-                <a href="#" className="hover:text-sun-500 transition-colors focus:outline-none">
-                  About Us
-                </a>
-              </li>
-              <li>
-                <a href="#" className="hover:text-sun-500 transition-colors focus:outline-none">
-                  Civic Projects
-                </a>
-              </li>
-              <li>
-                <a href="#" className="hover:text-sun-500 transition-colors focus:outline-none">
-                  Newsletter
-                </a>
-              </li>
-            </ul>
+          {/* Details Column */}
+          <div>
+            <h5 className="font-display text-[18px] font-extrabold uppercase tracking-wider mb-3 opacity-85">Details</h5>
+            <a href="#" className="font-sans block text-sm opacity-86 mb-2 hover:opacity-100 hover:text-coral transition-all duration-200">
+              About Us
+            </a>
+            <a href="#" className="font-sans block text-sm opacity-86 mb-2 hover:opacity-100 hover:text-coral transition-all duration-200">
+              Civic Projects
+            </a>
+            <a href="#" className="font-sans block text-sm opacity-86 mb-2 hover:opacity-100 hover:text-coral transition-all duration-200">
+              Privacy Policy
+            </a>
           </div>
-
-          {/* Links Column 3: Support */}
-          <div className="md:col-span-2 flex flex-col gap-3">
-            <span className="font-mono text-[10.5px] uppercase tracking-widest text-tide-600 font-bold">
-              Support
-            </span>
-            <ul className="flex flex-col gap-2 font-mono text-xs uppercase tracking-wider text-ink-900/60">
-              <li>
-                <a href="#" className="hover:text-sun-500 transition-colors focus:outline-none">
-                  FAQ
-                </a>
-              </li>
-              <li>
-                <a href="#" className="hover:text-sun-500 transition-colors focus:outline-none">
-                  Contact
-                </a>
-              </li>
-              <li>
-                <a href="#" className="hover:text-sun-500 transition-colors focus:outline-none">
-                  Size Guide
-                </a>
-              </li>
-            </ul>
-          </div>
-
         </div>
 
-        {/* Bottom Meta Row */}
-        <div className="border-t border-zinc-200 pt-6">
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 text-[9.5px] font-mono tracking-widest text-ink-900/40 uppercase">
-            <div>
-              © 2026 Ventura Forward Supply. All rights reserved.
-            </div>
-            <div className="flex flex-wrap items-center gap-2.5">
-              <span>34.27°N 119.23°W</span>
-              <span className="text-zinc-300">|</span>
-              <span>Designed forward by Overlook Strategy</span>
-            </div>
-          </div>
+        {/* Bottom Bar */}
+        <div className="fbar border-t border-white/14 py-4.5 pb-7 flex justify-between flex-wrap gap-2.5 font-sans text-[12.5px] opacity-70">
+          <div>© 2026 Ventura Forward Supply. All rights reserved.</div>
+          <div>34.27°N 119.23°W</div>
         </div>
 
       </div>
     </footer>
   );
 };
+

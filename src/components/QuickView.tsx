@@ -4,7 +4,6 @@ import React, { useState, useEffect, useRef } from "react";
 import { Product, Colorway } from "@/lib/types";
 import { useCart } from "@/lib/cart-context";
 import { useToast } from "./Toast";
-import { GarmentMockup } from "./mockups/GarmentMockup";
 import { motion, useReducedMotion } from "framer-motion";
 
 interface QuickViewProps {
@@ -109,7 +108,7 @@ export const QuickView: React.FC<QuickViewProps> = ({
     if (!selectedSize) return;
     
     addItem(product, activeColorway, selectedSize);
-    toast(`${product.name} (${activeColorway.name} / ${selectedSize}) added to cart.`);
+    toast(`${product.name} (${activeColorway.name} / ${selectedSize}) added to bag.`);
     onClose();
     
     // Automatically open the cart drawer as requested by the flow
@@ -119,14 +118,14 @@ export const QuickView: React.FC<QuickViewProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 select-none">
       {/* Scrim Overlay */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         onClick={onClose}
-        className="fixed inset-0 bg-ink-900/60 backdrop-blur-xs cursor-zoom-out"
+        className="fixed inset-0 bg-[#082050]/60 backdrop-blur-xs cursor-zoom-out"
         aria-hidden="true"
       />
 
@@ -140,26 +139,25 @@ export const QuickView: React.FC<QuickViewProps> = ({
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.95, y: 10 }}
         transition={{ duration: 0.25, ease: "easeOut" }}
-        className="relative bg-white border border-zinc-200 max-w-4xl w-full rounded-xl overflow-hidden shadow-2xl flex flex-col md:flex-row z-10 max-h-[90vh] md:max-h-[85vh] overflow-y-auto custom-scrollbar"
+        className="relative bg-white border border-line max-w-4xl w-full rounded-2xl overflow-hidden shadow-2xl flex flex-col md:flex-row z-10 max-h-[90vh] md:max-h-[85vh] overflow-y-auto custom-scrollbar"
       >
         {/* Close Button */}
         <button
           ref={closeBtnRef}
           onClick={onClose}
-          className="absolute top-4 right-4 z-20 text-ink-900/50 hover:text-ink-900 bg-zinc-50 border border-zinc-200/80 p-2 rounded-full hover:scale-105 transition-all focus-visible:outline-none"
+          className="absolute top-4 right-4 z-20 text-ink/50 hover:text-ink bg-paper/80 border border-line p-2 rounded-full hover:scale-105 transition-all focus-visible:outline-none cursor-pointer"
           aria-label="Close dialog"
         >
           ✕
         </button>
 
         {/* Left: Large Mockup Area */}
-        <div className="md:w-1/2 bg-zinc-50/50 border-r border-zinc-200/60 flex items-center justify-center p-8 sm:p-12 select-none relative min-h-[300px]">
+        <div className="md:w-1/2 bg-[#ECEAE5] border-r border-line flex items-center justify-center p-8 sm:p-12 select-none relative min-h-[300px]">
           <div className="w-full max-w-[320px] aspect-square">
-            <GarmentMockup
-              type={product.type}
-              art={product.art}
-              garmentColor={activeColorway.garment}
-              inkColor={activeColorway.ink}
+            <img
+              src={activeColorway.image || "/vta_tee.jpeg"}
+              alt={product.name}
+              className="w-full h-full object-contain"
             />
           </div>
         </div>
@@ -168,54 +166,56 @@ export const QuickView: React.FC<QuickViewProps> = ({
         <div className="md:w-1/2 p-6 sm:p-8 flex flex-col justify-between">
           <div>
             {/* Tag/Category */}
-            <span className="font-mono text-[10.5px] uppercase tracking-widest text-tide-600 font-semibold mb-2 block">
+            <span className="font-sans text-[11px] uppercase tracking-[0.2em] text-coral font-bold mb-2.5 block leading-none">
               Supply Drop 01 // {product.tag}
             </span>
             
-            {/* Name */}
-            <h2 id="qv-title" className="font-display text-2xl sm:text-3xl font-bold text-ink-900 mb-3 leading-tight">
+            {/* Caslon Title */}
+            <h2 id="qv-title" className="font-display text-3xl sm:text-[34px] font-black text-ink mb-2.5 leading-[0.92] uppercase">
               {product.name}
             </h2>
 
-            {/* Price */}
-            <div className="font-mono text-lg text-sun-500 font-bold mb-6">
+            {/* Display Price */}
+            <div className="font-display text-[26px] text-navy font-extrabold mb-5 leading-none">
               ${product.price.toFixed(2)}
             </div>
 
             {/* Description */}
-            <p className="text-ink-900/80 text-sm font-sans mb-6 leading-relaxed">
+            <p className="text-mut text-[15px] font-sans mb-6 leading-relaxed">
               {product.long}
             </p>
 
-            {/* Colorways Selection */}
-            <div className="mb-6">
-              <span className="font-mono text-[10px] uppercase tracking-wider text-ink-900/40 block mb-2.5">
-                Colorway: <span className="text-ink-900">{activeColorway.name}</span>
-              </span>
-              <div className="flex gap-2">
-                {product.colorways.map((c) => {
-                  const isActive = c.name === activeColorway.name;
-                  return (
-                    <button
-                      key={c.name}
-                      onClick={() => setActiveColorway(c)}
-                      className={`px-3 py-1.5 rounded-sm border font-mono text-[10.5px] uppercase tracking-widest transition-all ${
-                        isActive
-                          ? "bg-zinc-100 border-sun-500 text-sun-500 font-semibold"
-                          : "bg-white border-zinc-200 text-ink-900/60 hover:text-ink-900"
-                      }`}
-                    >
-                      {c.name}
-                    </button>
-                  );
-                })}
+            {/* Colorways Selection (Only if multiple exist) */}
+            {product.colorways.length > 1 && (
+              <div className="mb-6">
+                <span className="font-sans text-[10px] uppercase tracking-wider text-mut block mb-2.5 font-bold">
+                  Colorway: <span className="text-ink">{activeColorway.name}</span>
+                </span>
+                <div className="flex gap-2">
+                  {product.colorways.map((c) => {
+                    const isActive = c.name === activeColorway.name;
+                    return (
+                      <button
+                        key={c.name}
+                        onClick={() => setActiveColorway(c)}
+                        className={`px-3 py-1.5 rounded-sm border font-sans text-[11px] uppercase tracking-wider transition-all cursor-pointer ${
+                          isActive
+                            ? "bg-navy border-navy text-white font-bold"
+                            : "bg-white border-line text-mut hover:text-ink"
+                        }`}
+                      >
+                        {c.name}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
-            </div>
+            )}
 
             {/* Sizes Selection */}
             <div className="mb-6">
-              <span className="font-mono text-[10px] uppercase tracking-wider text-ink-900/40 block mb-2.5">
-                Size: <span className="text-ink-900">{selectedSize || "Select..."}</span>
+              <span className="font-sans text-[10px] uppercase tracking-wider text-mut block mb-2.5 font-bold">
+                Size: <span className="text-ink">{selectedSize || "Select..."}</span>
               </span>
               <div className="flex flex-wrap gap-2">
                 {product.sizes.map((size) => {
@@ -226,12 +226,12 @@ export const QuickView: React.FC<QuickViewProps> = ({
                       key={size}
                       disabled={isUnavailable}
                       onClick={() => setSelectedSize(size)}
-                      className={`w-10 h-10 flex items-center justify-center font-mono text-xs border transition-all ${
+                      className={`w-10 h-10 flex items-center justify-center font-sans text-xs border rounded-sm transition-all cursor-pointer ${
                         isUnavailable
-                          ? "bg-zinc-50 border-zinc-100 text-ink-900/25 cursor-not-allowed line-through"
+                          ? "bg-zinc-50 border-zinc-100 text-zinc-300 cursor-not-allowed line-through"
                           : isSelected
-                          ? "bg-sun-500 border-sun-500 text-ink-900 font-bold"
-                          : "bg-white border-zinc-200 hover:border-zinc-400 text-ink-900"
+                          ? "bg-coral border-coral text-white font-bold"
+                          : "bg-white border-line hover:border-zinc-400 text-ink"
                       }`}
                     >
                       {size}
@@ -242,11 +242,11 @@ export const QuickView: React.FC<QuickViewProps> = ({
             </div>
 
             {/* Care / Quality info */}
-            <div className="border-t border-zinc-100 pt-4 mt-6">
-              <span className="font-mono text-[9.5px] uppercase tracking-wider text-ink-900/30 block mb-1">
+            <div className="border-t border-line pt-4 mt-6">
+              <span className="font-sans text-[10px] uppercase tracking-wider text-mut block mb-1 font-bold">
                 Specifications & Care
               </span>
-              <p className="text-[11px] font-sans text-ink-900/60 leading-relaxed">
+              <p className="text-[12px] font-sans text-mut leading-relaxed">
                 {product.care}
               </p>
             </div>
@@ -257,15 +257,15 @@ export const QuickView: React.FC<QuickViewProps> = ({
             <button
               disabled={!selectedSize}
               onClick={handleAddToCart}
-              className={`w-full py-4 rounded font-mono text-xs font-bold uppercase tracking-widest transition-all flex items-center justify-center gap-2 group ${
+              className={`w-full py-4 rounded-[34px] font-sans text-xs font-bold uppercase tracking-widest transition-all flex items-center justify-center gap-2 group cursor-pointer ${
                 selectedSize
-                  ? "bg-sun-500 hover:bg-sun-400 text-ink-900 cursor-pointer"
-                  : "bg-zinc-100 border border-zinc-200 text-ink-900/30 cursor-not-allowed"
+                  ? "bg-navy hover:bg-coral text-white"
+                  : "bg-zinc-100 border border-line text-mut/30 cursor-not-allowed"
               }`}
             >
-              <span>{selectedSize ? "Add to cart" : "Select a size"}</span>
+              <span>{selectedSize ? "Add to bag" : "Select a size"}</span>
               {selectedSize && (
-                <span className="font-bold text-ink-900 group-hover:translate-x-1 transition-transform">»</span>
+                <span className="font-bold text-white group-hover:translate-x-1 transition-transform">»</span>
               )}
             </button>
           </div>

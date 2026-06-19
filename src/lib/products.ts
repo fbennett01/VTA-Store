@@ -2,143 +2,151 @@ import { Product } from "./types";
 
 export const PRODUCTS: Product[] = [
   {
-    id: "wordmark-tee",
-    name: "The Wordmark Tee",
-    type: "tee",
-    price: 32,
-    tag: "Tee",
-    art: "wordmark",
-    blurb: "Heavyweight cotton · stacked Caslon",
-    long: "The flagship. The Ventura Forward wordmark stacked in Libre Caslon with the forward chevrons running between — a quiet civic flag you can wear to the farmers market or a council meeting.",
-    sizes: ["S", "M", "L", "XL", "2XL"],
-    unavailable: ["2XL"],
-    care: "6.5oz ringspun cotton · water-based screen print · printed in Ventura County.",
-    colorways: [
-      { name: "Navy", garment: "#15293B", ink: "#F1E7D2" },
-      { name: "Sand", garment: "#E6D8BB", ink: "#15293B" },
-    ],
-  },
-  {
-    id: "pier-tee",
-    name: "The Pier Tee",
-    type: "tee",
-    price: 34,
-    tag: "Tee",
-    art: "pier",
-    blurb: "Single-line pier · rising sun",
-    long: "One continuous line for the pier you've walked a hundred times, a sun coming up over the point. The most Ventura thing in the drop without ever saying the word.",
-    sizes: ["S", "M", "L", "XL", "2XL"],
-    unavailable: [],
-    care: "6.5oz ringspun cotton · one-color discharge print · printed in Ventura County.",
-    colorways: [
-      { name: "Fog", garment: "#D9DDD6", ink: "#0E6E68" },
-      { name: "Navy", garment: "#15293B", ink: "#E7A33C" },
-    ],
-  },
-  {
-    id: "point-hoodie",
-    name: "The Point Hoodie",
+    id: "vta-hoodie",
+    name: "VTA Hoodie",
     type: "hoodie",
     price: 68,
     tag: "Fleece",
-    art: "point",
-    blurb: "Heavyweight fleece · chest mark",
-    long: "A small point-break mark on the chest, nothing on the back. Built for marine-layer mornings and bonfire nights. Heavyweight, brushed inside, broken-in from day one.",
+    art: "monogram",
+    blurb: "The signature. Heavyweight black fleece, white VTA arrow on the chest.",
+    long: "The signature Ventura Forward fleece. Built in a limited run using our signature chevron arrow embroidered in bright white on premium heavyweight black fleece. Features a double-lined hood, thick ribbing, and a relaxed, broken-in fit.",
     sizes: ["S", "M", "L", "XL", "2XL"],
     unavailable: [],
-    care: "400gsm cotton/poly fleece · embroidered chest mark · relaxed fit.",
+    care: "400gsm cotton/poly fleece · embroidered chest mark · printed and finished in Ventura County.",
     colorways: [
-      { name: "Ink", garment: "#0F2031", ink: "#E7A33C" },
-      { name: "Kelp", garment: "#1C4A45", ink: "#F1E7D2" },
-    ],
+      { name: "Black", garment: "#141414", ink: "#FFFFFF", image: "/vta_hoodie.jpeg" }
+    ]
   },
   {
-    id: "805-cap",
-    name: "The 805 Cap",
+    id: "vta-tee",
+    name: "VTA Tee",
+    type: "tee",
+    price: 32,
+    tag: "Tee",
+    art: "monogram",
+    blurb: "The everyday black tee, carrying the VTA arrow. Wears in, never out.",
+    long: "The daily driver. Constructed from 6.5oz ringspun cotton that gets softer with every wash. Printed with our signature chevrons in clean white water-based ink.",
+    sizes: ["S", "M", "L", "XL", "2XL"],
+    unavailable: [],
+    care: "6.5oz ringspun cotton · water-based discharge screen print · printed locally.",
+    colorways: [
+      { name: "Black", garment: "#141414", ink: "#FFFFFF", image: "/vta_tee.jpeg" }
+    ]
+  },
+  {
+    id: "vta-cap",
+    name: "VTA Cap",
     type: "cap",
     price: 34,
     tag: "Headwear",
-    art: "o805",
-    blurb: "Unstructured 6-panel · embroidered",
-    long: "Low-profile, unstructured, broken-in. The 805 in mono with three chevrons underneath. Adjustable, runs true, the one you'll lose and have to buy again.",
+    art: "monogram",
+    blurb: "Six-panel black baseball cap, VTA arrow embroidered up front.",
+    long: "Low-profile, unstructured, and pre-washed for that broken-in feel from day one. Features a high-stitch-count white arrow embroidery on the front and an adjustable strap with a brass clasp.",
     sizes: ["OS"],
     unavailable: [],
-    care: "100% washed cotton twill · embroidered front · adjustable strap.",
+    care: "100% washed cotton twill · unstructured 6-panel · brass strap buckle.",
     colorways: [
-      { name: "Sand", garment: "#E6D8BB", ink: "#15293B" },
-      { name: "Navy", garment: "#15293B", ink: "#E7A33C" },
-    ],
-  },
-  {
-    id: "forward-tote",
-    name: "The Forward Tote",
-    type: "tote",
-    price: 26,
-    tag: "Accessory",
-    art: "coords",
-    blurb: "Natural canvas · coordinates",
-    long: "Heavy natural canvas with Ventura's coordinates and the chevrons. Farmers market on Saturday, beach on Sunday, groceries the rest of the week. Built to outlast the trend.",
-    sizes: ["OS"],
-    unavailable: [],
-    care: "12oz natural cotton canvas · reinforced handles · interior pocket.",
-    colorways: [
-      { name: "Natural", garment: "#E9DFC8", ink: "#15293B" },
-    ],
+      { name: "Black", garment: "#141414", ink: "#FFFFFF", image: "/vta_cap.jpeg" }
+    ]
   },
   {
     id: "stoke-tee",
-    name: "The Stoke Tee",
+    name: "Share the Stoke Tee",
     type: "tee",
     price: 32,
     tag: "Tee",
     art: "stoke",
-    blurb: "Sharing the stoke · script",
-    long: "Straight off the podcast. 'Sharing the Stoke' in italic Caslon over a two-line swell. The one for people who already know what Ventura Forward means.",
+    blurb: "Soft sand cotton. Three words that run this town.",
+    long: "Straight off the podcast. 'Sharing the Stoke' printed in navy italic Caslon over a two-line swell on a soft sand-colored heavyweight cotton tee.",
     sizes: ["S", "M", "L", "XL", "2XL"],
     unavailable: [],
-    care: "6.5oz ringspun cotton · two-color print · printed in Ventura County.",
+    care: "6.5oz ringspun cotton · water-based screen print · printed locally.",
     colorways: [
-      { name: "Sand", garment: "#E6D8BB", ink: "#DC5B3E" },
-      { name: "Kelp", garment: "#1C4A45", ink: "#F1E7D2" },
-    ],
+      { name: "Sand", garment: "#E7DDCE", ink: "#0B438D", image: "/share_the_stoke_tee.jpeg" }
+    ]
   },
   {
-    id: "local-beanie",
-    name: "The Local Beanie",
+    id: "805-tee",
+    name: "The 805 Tee",
+    type: "tee",
+    price: 34,
+    tag: "Tee",
+    art: "o805",
+    blurb: "Vintage white. Sunset, coastline, and the only code that matters.",
+    long: "The 805 utility print. Standard vintage white tee with the 805 block letters and sunset lines, custom colored in high-resolution detail. Lightweight, soft, and true to size.",
+    sizes: ["S", "M", "L", "XL", "2XL"],
+    unavailable: [],
+    care: "5.5oz ringspun organic cotton · multi-color print · printed locally.",
+    colorways: [
+      { name: "Vintage White", garment: "#F6F3EC", ink: "#0B438D", image: "/the_805_tee.jpeg" }
+    ]
+  },
+  {
+    id: "forward-crew",
+    name: "Keep Moving Forward Crew",
+    type: "hoodie",
+    price: 68,
+    tag: "Fleece",
+    art: "wordmark",
+    blurb: "Navy crewneck, civic-pride print. For the long game.",
+    long: "Our classic crewneck sweatshirt in deep Pacific navy. Features the full 'Keep Moving Forward' wordmark printed in clean white ink across the chest. Built to outlast the trend.",
+    sizes: ["S", "M", "L", "XL", "2XL"],
+    unavailable: [],
+    care: "380gsm cotton/poly fleece · ribbed collar and cuffs · relaxed fit.",
+    colorways: [
+      { name: "Navy", garment: "#0B438D", ink: "#FFFFFF", image: "/keep_moving_forward_crew.jpeg" }
+    ]
+  },
+  {
+    id: "wordmark-tote",
+    name: "Lined Sunset Tote",
+    type: "tote",
+    price: 26,
+    tag: "Accessory",
+    art: "coords",
+    blurb: "Heavy natural canvas. Farmers-market ready, planet-friendly.",
+    long: "Thick 12oz natural canvas tote featuring our coordinates and the lined sunset wordmark. Built with reinforced web handles and an interior slip pocket to hold your keys and wallet.",
+    sizes: ["OS"],
+    unavailable: [],
+    care: "12oz heavy natural cotton canvas · reinforced stitching · 20\" handles.",
+    colorways: [
+      { name: "Natural", garment: "#E9DFC8", ink: "#0B438D", image: "/lined_sunset_tote.jpeg" }
+    ]
+  },
+  {
+    id: "vta-beanie",
+    name: "VTA Beanie",
     type: "beanie",
     price: 30,
     tag: "Headwear",
     art: "monogram",
-    blurb: "Cuffed knit · woven label",
-    long: "A cuffed knit with the VF monogram on a woven label. For the four mornings a year it's actually cold in Ventura — and for everyone who moved from somewhere it isn't.",
+    blurb: "Black cuffed knit, embroidered VTA arrow. Foggy-morning standard.",
+    long: "Our cuffed fine-gauge knit beanie in solid black. Features a white VTA arrow embroidered directly onto the cuff. Your go-to for foggy coastal mornings.",
     sizes: ["OS"],
     unavailable: [],
-    care: "Fine-gauge acrylic knit · woven monogram label · cuffed fit.",
+    care: "100% fine-gauge acrylic knit · embroidered cuff mark · one size fits most.",
     colorways: [
-      { name: "Ink", garment: "#0F2031", ink: "#E7A33C" },
-      { name: "Kelp", garment: "#1C4A45", ink: "#F1E7D2" },
-    ],
+      { name: "Black", garment: "#141414", ink: "#FFFFFF", image: "/vta_beanie.jpeg" }
+    ]
   },
   {
-    id: "marks-stickers",
-    name: "The Marks Sticker Set",
+    id: "vta-stickers",
+    name: "VTA Sticker Pack",
     type: "sticker",
     price: 8,
     tag: "Accessory",
     art: "monogram",
-    blurb: "5 die-cut vinyl · weatherproof",
-    long: "The whole mark system as weatherproof die-cut vinyl — monogram, pier, point, 805, coordinates. For the water bottle, the laptop, the back of the truck. The cheapest way to fly the flag.",
+    blurb: "Five die-cut weatherproof stickers. Slap 'em on everything.",
+    long: "Five die-cut weatherproof vinyl stickers featuring our signature marks: the monogram, stoke wave, 805 block, wordmark, and the keep moving forward crest. Safe for water bottles and bumpers alike.",
     sizes: ["SET"],
     unavailable: [],
-    care: "5 die-cut weatherproof vinyl stickers · UV + dishwasher safe.",
+    care: "5 die-cut weatherproof vinyl stickers · UV-resistant + dishwasher safe.",
     colorways: [
-      { name: "Sand", garment: "#E6D8BB", ink: "#15293B" },
-      { name: "Navy", garment: "#15293B", ink: "#E7A33C" },
-    ],
-  },
+      { name: "Multi", garment: "#F6F3EC", ink: "#0B438D", image: "/vta_sticker_pack.jpeg" }
+    ]
+  }
 ];
 
 export async function getProducts(): Promise<Product[]> {
-  // Simulating the async data retrieval seam
   return Promise.resolve(PRODUCTS);
 }
