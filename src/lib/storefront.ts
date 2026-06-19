@@ -96,8 +96,9 @@ function mapProduct(n: GqlNode): Product {
   return {
     id: n.id,
     name: n.title,
-    blurb: (n.description ?? "").split("\n")[0],
-    price: Math.round(Number(n.priceRange.minVariantPrice.amount)),
+    // Keep exact money (e.g. 29.99) — never round; the UI formats for display.
+    blurb: (n.description ?? "").split("\n")[0] || n.title,
+    price: Number(n.priceRange.minVariantPrice.amount),
     image: n.featuredImage?.url ?? "",
     badge: isSignature ? "SIGNATURE" : undefined,
     variantId: n.variants.edges[0]?.node.id,
@@ -155,7 +156,11 @@ export async function createShopifyCheckout(
       lines: lines.map((l) => ({ merchandiseId: l.variantId, quantity: l.quantity })),
     },
   });
-  return data.cartCreate.cart?.checkoutUrl ?? null;
+  const { cart, userErrors } = data.cartCreate;
+  if (userErrors?.length) {
+    console.warn("[shopify] cartCreate userErrors:", userErrors);
+  }
+  return cart?.checkoutUrl ?? null;
 }
 
 /* --------------------------- Static fallback -------------------------- */

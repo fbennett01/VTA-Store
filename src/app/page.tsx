@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useCallback, useEffect } from "react";
+import { useState, useRef, useCallback, useEffect, memo } from "react";
 import {
   type Product,
   STATIC_CATALOG,
@@ -11,16 +11,60 @@ import {
 
 type CartLine = { product: Product; qty: number };
 
+/** Whole dollars render as "$55"; anything with cents renders as "$12.50". */
+const formatPrice = (n: number) =>
+  Number.isInteger(n) ? `$${n}` : `$${n.toFixed(2)}`;
+
+/** Hoisted out of Home so its identity is stable — otherwise React remounts
+ *  every card (and reloads every image) on each cart/toast state change. */
+const ProductCard = memo(function ProductCard({
+  p,
+  added,
+  onAdd,
+}: {
+  p: Product;
+  added: boolean;
+  onAdd: (p: Product) => void;
+}) {
+  return (
+    <article className="card">
+      <div className="card-img">
+        {p.badge && <span className="badge">{p.badge}</span>}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={p.image} alt={p.name} loading="lazy" />
+      </div>
+      <div className="card-body">
+        <h3>{p.name}</h3>
+        <p>{p.blurb}</p>
+        <div className="card-foot">
+          <span className="price">{formatPrice(p.price)}</span>
+          <button
+            className={`add${added ? " added" : ""}`}
+            onClick={() => onAdd(p)}
+          >
+            {added ? "Added ✓" : "Add to bag"}
+          </button>
+        </div>
+      </div>
+    </article>
+  );
+});
+
 export default function Home() {
   const [signatures, setSignatures] = useState<Product[]>(STATIC_CATALOG.signatures);
   const [shopAll, setShopAll] = useState<Product[]>(STATIC_CATALOG.shopAll);
   const [cart, setCart] = useState<CartLine[]>([]);
   const [cartOpen, setCartOpen] = useState(false);
-  const [toast, setToast] = useState<string | null>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [toastMsg, setToastMsg] = useState("Added to bag ✓");
+  const [toastShow, setToastShow] = useState(false);
   const [addedId, setAddedId] = useState<string | null>(null);
   const [checkingOut, setCheckingOut] = useState(false);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const addedTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const bagBtnRef = useRef<HTMLButtonElement>(null);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const cartWasOpen = useRef(false);
 
   // When Shopify is configured, swap the static catalog for live products.
   // Falls back silently to the static catalog on any error.
@@ -37,10 +81,42 @@ export default function Home() {
     };
   }, []);
 
+  // Lock background scroll while the cart drawer is open.
+  useEffect(() => {
+    document.body.style.overflow = cartOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [cartOpen]);
+
+  // Escape closes the cart and the mobile menu.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setCartOpen(false);
+        setMenuOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  // Move focus into the drawer on open; restore it to the Bag button on close.
+  useEffect(() => {
+    if (cartOpen) {
+      closeBtnRef.current?.focus({ preventScroll: true });
+      cartWasOpen.current = true;
+    } else if (cartWasOpen.current) {
+      bagBtnRef.current?.focus({ preventScroll: true });
+      cartWasOpen.current = false;
+    }
+  }, [cartOpen]);
+
   const showToast = useCallback((msg: string) => {
-    setToast(msg);
+    setToastMsg(msg);
+    setToastShow(true);
     if (toastTimer.current) clearTimeout(toastTimer.current);
-    toastTimer.current = setTimeout(() => setToast(null), 1700);
+    toastTimer.current = setTimeout(() => setToastShow(false), 1700);
   }, []);
 
   const addToBag = useCallback(
@@ -62,13 +138,13 @@ export default function Home() {
     [showToast]
   );
 
-  const changeQty = (id: string, delta: number) => {
+  const changeQty = useCallback((id: string, delta: number) => {
     setCart((prev) =>
       prev
         .map((l) => (l.product.id === id ? { ...l, qty: l.qty + delta } : l))
         .filter((l) => l.qty > 0)
     );
-  };
+  }, []);
 
   const handleCheckout = useCallback(async () => {
     if (cart.length === 0) return;
@@ -94,31 +170,10 @@ export default function Home() {
     setCheckingOut(false);
   }, [cart, showToast]);
 
+  const closeMenu = () => setMenuOpen(false);
+
   const count = cart.reduce((a, l) => a + l.qty, 0);
   const subtotal = cart.reduce((a, l) => a + l.product.price * l.qty, 0);
-
-  const ProductCard = ({ p }: { p: Product }) => (
-    <article className="card">
-      <div className="card-img">
-        {p.badge && <span className="badge">{p.badge}</span>}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={p.image} alt={p.name} loading="lazy" />
-      </div>
-      <div className="card-body">
-        <h3>{p.name}</h3>
-        <p>{p.blurb}</p>
-        <div className="card-foot">
-          <span className="price">${p.price}</span>
-          <button
-            className={`add${addedId === p.id ? " added" : ""}`}
-            onClick={() => addToBag(p)}
-          >
-            {addedId === p.id ? "Added ✓" : "Add to bag"}
-          </button>
-        </div>
-      </div>
-    </article>
-  );
 
   return (
     <>
@@ -129,19 +184,37 @@ export default function Home() {
 
       <header>
         <div className="wrap nav">
-          <a className="logo" href="#top">
+          <a className="logo" href="#top" onClick={closeMenu}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/ventura_forward.png" alt="Ventura Forward" />
           </a>
-          <nav>
-            <a href="#signature">Signature</a>
-            <a href="#shop">Shop</a>
-            <a href="#mission">Our City</a>
-            <a href="#about">About</a>
+          <nav id="primary-nav" className={menuOpen ? "open" : ""}>
+            <a href="#signature" onClick={closeMenu}>Signature</a>
+            <a href="#shop" onClick={closeMenu}>Shop</a>
+            <a href="#mission" onClick={closeMenu}>Our City</a>
+            <a href="#about" onClick={closeMenu}>About</a>
           </nav>
-          <button className="bag" onClick={() => setCartOpen(true)}>
-            Bag (<span>{count}</span>)
-          </button>
+          <div className="nav-actions">
+            <button
+              className={`menu-toggle${menuOpen ? " open" : ""}`}
+              aria-label="Menu"
+              aria-expanded={menuOpen}
+              aria-controls="primary-nav"
+              onClick={() => setMenuOpen((v) => !v)}
+            >
+              <span />
+              <span />
+              <span />
+            </button>
+            <button
+              ref={bagBtnRef}
+              className="bag"
+              onClick={() => setCartOpen(true)}
+              aria-label={`Open bag, ${count} item${count === 1 ? "" : "s"}`}
+            >
+              Bag (<span>{count}</span>)
+            </button>
+          </div>
         </div>
       </header>
 
@@ -167,7 +240,7 @@ export default function Home() {
         </div>
       </div>
 
-      <div className="marquee">
+      <div className="marquee" aria-hidden="true">
         <div className="track">
           <span>
             VENTURA FORWARD<b>&#10022;</b>SHARE THE STOKE<b>&#10022;</b>805
@@ -187,7 +260,12 @@ export default function Home() {
         </p>
         <div className="grid sig">
           {signatures.map((p) => (
-            <ProductCard key={p.id} p={p} />
+            <ProductCard
+              key={p.id}
+              p={p}
+              added={addedId === p.id}
+              onAdd={addToBag}
+            />
           ))}
         </div>
       </section>
@@ -201,7 +279,12 @@ export default function Home() {
         </p>
         <div className="grid">
           {shopAll.map((p) => (
-            <ProductCard key={p.id} p={p} />
+            <ProductCard
+              key={p.id}
+              p={p}
+              added={addedId === p.id}
+              onAdd={addToBag}
+            />
           ))}
         </div>
       </section>
@@ -323,10 +406,16 @@ export default function Home() {
         className={`cart-overlay${cartOpen ? " open" : ""}`}
         onClick={() => setCartOpen(false)}
       />
-      <aside className={`cart${cartOpen ? " open" : ""}`} aria-hidden={!cartOpen}>
+      <aside
+        className={`cart${cartOpen ? " open" : ""}`}
+        aria-label="Shopping bag"
+        // `inert` removes the closed drawer's controls from tab order + a11y tree.
+        inert={!cartOpen}
+      >
         <div className="cart-head">
           <h3>Your Bag</h3>
           <button
+            ref={closeBtnRef}
             className="cart-close"
             onClick={() => setCartOpen(false)}
             aria-label="Close bag"
@@ -344,24 +433,26 @@ export default function Home() {
                 <img src={l.product.image} alt={l.product.name} />
                 <div className="info">
                   <h4>{l.product.name}</h4>
-                  <p>${l.product.price}</p>
+                  <p>{formatPrice(l.product.price)}</p>
                   <div className="qty">
                     <button
                       onClick={() => changeQty(l.product.id, -1)}
-                      aria-label="Decrease quantity"
+                      aria-label={`Decrease ${l.product.name} quantity`}
                     >
                       &minus;
                     </button>
                     <span>{l.qty}</span>
                     <button
                       onClick={() => changeQty(l.product.id, 1)}
-                      aria-label="Increase quantity"
+                      aria-label={`Increase ${l.product.name} quantity`}
                     >
                       +
                     </button>
                   </div>
                 </div>
-                <span className="lineprice">${l.product.price * l.qty}</span>
+                <span className="lineprice">
+                  {formatPrice(l.product.price * l.qty)}
+                </span>
               </div>
             ))
           )}
@@ -369,7 +460,7 @@ export default function Home() {
         <div className="cart-foot">
           <div className="cart-sub">
             <span>Subtotal</span>
-            <b>${subtotal}</b>
+            <b>{formatPrice(subtotal)}</b>
           </div>
           <button
             className="checkout"
@@ -385,7 +476,13 @@ export default function Home() {
         </div>
       </aside>
 
-      <div className={`toast${toast ? " show" : ""}`}>{toast ?? "Added to bag ✓"}</div>
+      <div
+        className={`toast${toastShow ? " show" : ""}`}
+        role="status"
+        aria-live="polite"
+      >
+        {toastMsg}
+      </div>
     </>
   );
 }

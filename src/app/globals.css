@@ -63,7 +63,7 @@ header {
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
 }
-.nav { display: flex; align-items: center; justify-content: space-between; height: 66px; }
+.nav { position: relative; display: flex; align-items: center; justify-content: space-between; height: 66px; }
 .nav .logo img { height: 24px; }
 .nav nav { display: flex; gap: 30px; }
 .nav nav a {
@@ -74,6 +74,7 @@ header {
   transition: color .2s;
 }
 .nav nav a:hover { color: var(--coral); }
+.nav-actions { display: flex; align-items: center; gap: 12px; }
 .bag {
   display: flex;
   gap: 8px;
@@ -90,7 +91,57 @@ header {
   transition: .2s;
 }
 .bag:hover { background: var(--deep); }
-@media (max-width: 760px) { .nav nav { display: none; } }
+
+/* Hamburger — hidden on desktop, shown on mobile */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  padding: 0 8px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.menu-toggle span {
+  display: block;
+  height: 2px;
+  width: 100%;
+  background: var(--navy);
+  border-radius: 2px;
+  transition: transform .25s, opacity .2s;
+}
+.menu-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-toggle.open span:nth-child(2) { opacity: 0; }
+.menu-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Anchored sections clear the 66px sticky header on jump/scroll */
+#top, #signature, #shop, #mission, #about { scroll-margin-top: 84px; }
+
+@media (max-width: 760px) {
+  .menu-toggle { display: flex; }
+  .nav nav {
+    position: absolute;
+    top: calc(100% + 1px);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 14px 30px -18px rgba(11, 67, 141, .4);
+    padding: 6px 6%;
+    transform: translateY(-10px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .22s, transform .22s;
+  }
+  .nav nav.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
+  .nav nav a { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .nav nav a:last-child { border-bottom: none; }
+}
 
 .hero {
   position: relative;

@@ -16,9 +16,29 @@ const robotoCondensed = Roboto_Condensed({
   display: "swap",
 });
 
+const SITE_URL = "https://vfg-mockup-deploy.vercel.app";
+const DESCRIPTION =
+  "Ventura’s community goods. Wear your city — every order funds the work that keeps it moving forward. Premium local-pride merch from Ventura Forward.";
+
 export const metadata: Metadata = {
-  title: "Ventura Forward Goods",
-  description: "Wearable local pride that funds the org. Premium local-pride merch drop for Ventura, CA.",
+  metadataBase: new URL(SITE_URL),
+  title: "Ventura Forward Goods — Share the Stoke",
+  description: DESCRIPTION,
+  openGraph: {
+    title: "Ventura Forward Goods — Share the Stoke",
+    description: DESCRIPTION,
+    url: SITE_URL,
+    siteName: "Ventura Forward Goods",
+    type: "website",
+    locale: "en_US",
+    images: [{ url: "/hero_bg.jpeg", alt: "Ventura coastline at golden hour" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Ventura Forward Goods — Share the Stoke",
+    description: DESCRIPTION,
+    images: ["/hero_bg.jpeg"],
+  },
 };
 
 export default function RootLayout({
